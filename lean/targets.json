@@ -24,6 +24,30 @@
           "value": "交错 Möbius 除数和出现在 Bala 的除数和公式中。该恒等式一次性确定了所有这样的和：在一个整数的全部除数上，对交错 Möbius 除数和的某次幂与任意权重之积求和；并且它更正了 A296306 评注中关于该函数在每个 2 的幂处的值等于该幂本身的说法。\n\n由于 Möbius 函数在一个正整数的全部除数上求和，在该整数为 1 时等于 1、否则等于 0，并且奇数自变量加倍时 Möbius 函数变号，可得交错 Möbius 除数和在 1 处等于 1，在每个 2 的正整数次幂处等于 2，在其余每个整数处等于 0。于是输入的除数中只有从 1 到整除输入的最大 2 的幂为止的那些 2 的幂起作用，由此得到恒等式。c1、c6、c7、c9、c11 中的命题均为其特例。"
         }
       },
+      "review": {
+        "boundary_cases": "Odd $n$ ($v=0$): the sum is $w(1)$ (empty inner sum).",
+        "correspondence": {
+          "conclusion": "$\\sum_{d\\mid n}m(d)^r w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j)$.",
+          "correspondence": "mFun is defined from the source formula m(n)=∑_{e|n}(−1)^{e+1}μ(e), not from the support formula, and the identity ∑_{d|n} m(d)^r w(d) = w(1) + 2^r ∑_{j=1}^{ν₂(n)} w(2^j) is stated for all n≥1, r≥1 and all w : ℕ → ℂ. The extra value w(0) is never evaluated (0 is not a divisor of n≥1 nor a power of 2), so ℕ→ℂ is equivalent to functions on positive integers; boundaries and quantifiers agree.",
+          "definitions": "$m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$ with $\\mu$ the Möbius function; $v=\\nu_2(n)$.",
+          "hypotheses": "$n\\ge1$, $r\\ge1$.",
+          "reviewer": "site-review-X602oohhd4S_xLGbkjUC2RYoMrxPrLLgRQR3DKqcKgA",
+          "scope": "Original curated target direct-8233fe677af21222e83f02a2 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $\\mu$ be the Möbius function and $m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$. For every $n\\ge1$, every integer $r\\ge1$, and every function $w:\\mathbb Z_{>0}\\to\\mathbb C$, with $v=\\nu_2(n)$, $$\\sum_{d\\mid n}m(d)^r\\,w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j).$$ For odd $n$ the inner sum is empty and the right side is $w(1)$."
+        },
+        "dependencies": "$\\sum_{e\\mid q}\\mu(e)=[q=1]$ and $\\mu(2e)=-\\mu(e)$ for odd $e$.",
+        "domains": "$n\\ge1$, $r\\ge1$ integers; $w:\\mathbb Z_{>0}\\to\\mathbb C$.",
+        "evidence": {
+          "audit_sha256": "18bc34c3e612780867728e8decc214bbfbc4986ed09fbffd7f4d51fe8c621854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eff0c579aa843ac40a226419063a4d527865b4c913bf9b4ebb20a4072c257fe3"
+        },
+        "nonvacuity": "Any $n\\ge1$, $r\\ge1$, $w$; e.g. $w\\equiv1$, $r=1$ gives $2\\nu_2(n)+1$.",
+        "preparer": "site-publication-46320bda57f4d5f4908ad71af8684ced5839d89a",
+        "reviewer": "site-review-X602oohhd4S_xLGbkjUC2RYoMrxPrLLgRQR3DKqcKgA",
+        "source_sha256": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba",
+        "target_digest": "4b971b988509482bddda48e32dac254ad8cca93bf700addc87dc97cfff64d1de"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "46320bda57f4d5f4908ad71af8684ced5839d89a",
         "sha256": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b971b988509482bddda48e32dac254ad8cca93bf700addc87dc97cfff64d1de"
     }
   }
