@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mu$ be the Möbius function and $m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$. For every $n\\ge1$, every integer $r\\ge1$, and every function $w:\\mathbb Z_{>0}\\to\\mathbb C$, with $v=\\nu_2(n)$, $$\\sum_{d\\mid n}m(d)^r\\,w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j).$$ For odd $n$ the inner sum is empty and the right side is $w(1)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- m(n) = ∑_{e ∣ n} (-1)^{e+1} μ(e)   (note.tex, Section 1)\ndef mFun (n : ℕ) : ℤ :=\n  ∑ e ∈ n.divisors, (-1 : ℤ) ^ (e + 1) * (ArithmeticFunction.moebius e : ℤ)\n\n-- Corollary (Arbitrary divisor weights). The weight w is a complex-valued function on\n-- the positive integers; its value at 0 is never used (0 is neither a divisor nor 2^j).\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ r : ℕ, 1 ≤ r → ∀ w : ℕ → ℂ,\n    ∑ d ∈ n.divisors, ((mFun d : ℂ)) ^ r * w d =\n      w 1 + (2 : ℂ) ^ r * ∑ j ∈ Finset.Icc 1 (padicValNat 2 n), w (2 ^ j)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-46320bda57f4d5f4908ad71af8684ced5839d89a",
+  "reading": {
+    "en": {
+      "contribution": "Since the Möbius function summed over the divisors of a positive integer is one for the integer one and zero otherwise, and since the Möbius function changes sign when an odd argument is doubled, one finds that the alternating Möbius divisor sum equals one at one, equals two at every positive power of two, and vanishes at every other integer. Only the divisors of the input that are powers of two, from one up to the largest power of two dividing the input, then contribute to the sum, which gives the identity. The statements in c1, c6, c7, c9 and c11 are specializations.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The support formula for the alternating Möbius divisor sum is explicit in A069517 (Karttunen 2017, Eldar 2023).",
+      "motivation": "The alternating Möbius divisor sum appears in Bala's divisor-sum formulas. This identity determines at once all sums, over the divisors of an integer, of a power of the alternating Möbius divisor sum times an arbitrary weight, and it corrects the A296306 comment that its value at each power of two is that power of two.",
+      "statement": "Let $\\mu$ be the Möbius function and $m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$. For every $n\\ge1$, every integer $r\\ge1$, and every function $w:\\mathbb Z_{>0}\\to\\mathbb C$, with $v=\\nu_2(n)$, $$\\sum_{d\\mid n}m(d)^r\\,w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j).$$ For odd $n$ the inner sum is empty and the right side is $w(1)$.",
+      "title": "Arbitrary-weight divisor identity for the alternating Möbius divisor sum"
+    },
+    "zh": {
+      "contribution": "由于 Möbius 函数在一个正整数的全部除数上求和，在该整数为 1 时等于 1、否则等于 0，并且奇数自变量加倍时 Möbius 函数变号，可得交错 Möbius 除数和在 1 处等于 1，在每个 2 的正整数次幂处等于 2，在其余每个整数处等于 0。于是输入的除数中只有从 1 到整除输入的最大 2 的幂为止的那些 2 的幂起作用，由此得到恒等式。c1、c6、c7、c9、c11 中的命题均为其特例。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。交错 Möbius 除数和的支撑公式已在 A069517 中明确给出（Karttunen 2017，Eldar 2023）。",
+      "motivation": "交错 Möbius 除数和出现在 Bala 的除数和公式中。该恒等式一次性确定了所有这样的和：在一个整数的全部除数上，对交错 Möbius 除数和的某次幂与任意权重之积求和；并且它更正了 A296306 评注中关于该函数在每个 2 的幂处的值等于该幂本身的说法。",
+      "statement": "设 $\\mu$ 为 Möbius 函数，$m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$。对每个 $n\\ge1$、每个整数 $r\\ge1$ 及每个函数 $w:\\mathbb Z_{>0}\\to\\mathbb C$，记 $v=\\nu_2(n)$，有 $$\\sum_{d\\mid n}m(d)^r\\,w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j).$$ 当 $n$ 为奇数时内层和为空，右端为 $w(1)$。",
+      "title": "交错 Möbius 除数和的任意权重除数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053615-61C2-ArbitraryWeightDivisorIdentityForTheAlternatingMBiusDivisorSum",
+  "review_scope": {
+    "boundary_cases": "Odd $n$ ($v=0$): the sum is $w(1)$ (empty inner sum).",
+    "correspondence": {
+      "conclusion": "$\\sum_{d\\mid n}m(d)^r w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j)$.",
+      "correspondence": "mFun is defined from the source formula m(n)=∑_{e|n}(−1)^{e+1}μ(e), not from the support formula, and the identity ∑_{d|n} m(d)^r w(d) = w(1) + 2^r ∑_{j=1}^{ν₂(n)} w(2^j) is stated for all n≥1, r≥1 and all w : ℕ → ℂ. The extra value w(0) is never evaluated (0 is not a divisor of n≥1 nor a power of 2), so ℕ→ℂ is equivalent to functions on positive integers; boundaries and quantifiers agree.",
+      "definitions": "$m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$ with $\\mu$ the Möbius function; $v=\\nu_2(n)$.",
+      "hypotheses": "$n\\ge1$, $r\\ge1$.",
+      "reviewer": "site-review-X602oohhd4S_xLGbkjUC2RYoMrxPrLLgRQR3DKqcKgA",
+      "scope": "Original curated target direct-8233fe677af21222e83f02a2 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mu$ be the Möbius function and $m(n)=\\sum_{e\\mid n}(-1)^{e+1}\\mu(e)$. For every $n\\ge1$, every integer $r\\ge1$, and every function $w:\\mathbb Z_{>0}\\to\\mathbb C$, with $v=\\nu_2(n)$, $$\\sum_{d\\mid n}m(d)^r\\,w(d)=w(1)+2^r\\sum_{j=1}^{v}w(2^j).$$ For odd $n$ the inner sum is empty and the right side is $w(1)$."
+    },
+    "dependencies": "$\\sum_{e\\mid q}\\mu(e)=[q=1]$ and $\\mu(2e)=-\\mu(e)$ for odd $e$.",
+    "domains": "$n\\ge1$, $r\\ge1$ integers; $w:\\mathbb Z_{>0}\\to\\mathbb C$.",
+    "nonvacuity": "Any $n\\ge1$, $r\\ge1$, $w$; e.g. $w\\equiv1$, $r=1$ gives $2\\nu_2(n)+1$.",
+    "preparer": "site-publication-46320bda57f4d5f4908ad71af8684ced5839d89a",
+    "reviewer": "site-review-X602oohhd4S_xLGbkjUC2RYoMrxPrLLgRQR3DKqcKgA",
+    "source_sha256": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba",
+    "target_digest": "4b971b988509482bddda48e32dac254ad8cca93bf700addc87dc97cfff64d1de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 225–229",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The support formula for the alternating Möbius divisor sum is explicit in A069517 (Karttunen 2017, Eldar 2023).",
+    "revision": "46320bda57f4d5f4908ad71af8684ced5839d89a",
+    "sha256": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba"
+  },
+  "source_digest": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba",
+  "sources": {
+    "README.md": {
+      "sha256": "7cddfc7cd51e74d1ba4e63a3547b20ae348caedffb9a47c3012ec34ecafe97ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- m(n) = ∑_{e ∣ n} (-1)^{e+1} μ(e)   (note.tex, Section 1)\ndef mFun (n : ℕ) : ℤ :=\n  ∑ e ∈ n.divisors, (-1 : ℤ) ^ (e + 1) * (ArithmeticFunction.moebius e : ℤ)\n\n-- Corollary (Arbitrary divisor weights). The weight w is a complex-valued function on\n-- the positive integers; its value at 0 is never used (0 is neither a divisor nor 2^j).\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ r : ℕ, 1 ≤ r → ∀ w : ℕ → ℂ,\n    ∑ d ∈ n.divisors, ((mFun d : ℂ)) ^ r * w d =\n      w 1 + (2 : ℂ) ^ r * ∑ j ∈ Finset.Icc 1 (padicValNat 2 n), w (2 ^ j)\n",
+    "state": "preparing",
+    "target_digest": "4b971b988509482bddda48e32dac254ad8cca93bf700addc87dc97cfff64d1de"
+  },
+  "target_id": "proposition"
+}
